@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-labelledby="t-palette" fill="none" stroke="currentColor" strokeWidth="1.5">
+  <title id="t-palette">Palette</title>
+  <path d="M12 2a10 10 0 1 0 0 20 3 3 0 0 0 0-6 2 2 0 1 1 0-4 3 3 0 0 0 0-6z" stroke="currentColor" fill="none"/>
+  <circle cx="9" cy="9" r="1.2" fill="currentColor"/>
+  <circle cx="14" cy="8" r="1.2" fill="currentColor"/>
+  <circle cx="15.5" cy="12" r="1.2" fill="currentColor"/>
+</svg>

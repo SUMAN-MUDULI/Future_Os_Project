@@ -1,0 +1,9 @@
+<svg width="1440" height="1024" viewBox="0 0 1440 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path opacity="0.6" d="M0 400C200 500 400 300 700 400C1000 500 1100 200 1440 350V1024H0V400Z" fill="url(#grad1)"/>
+  <defs>
+    <linearGradient id="grad1" x1="0" y1="0" x2="1400" y2="1024">
+      <stop offset="0%" stop-color="#9b5cff"/>
+      <stop offset="100%" stop-color="#5f72ff"/>
+    </linearGradient>
+  </defs>
+</svg>

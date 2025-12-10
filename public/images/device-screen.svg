@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg width="388" height="810" viewBox="0 0 388 810" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Soft radial vignette -->
+    <radialGradient id="vg" cx="50%" cy="42%" r="70%">
+      <stop offset="0%" stop-color="#f6f0ff" stop-opacity="0.06"/>
+      <stop offset="30%" stop-color="#efe9ff" stop-opacity="0.06"/>
+      <stop offset="65%" stop-color="#e6e0ff" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.08"/>
+    </radialGradient>
+
+    <!-- Main linear gradient -->
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6e56ff"/>
+      <stop offset="45%" stop-color="#8a6bff"/>
+      <stop offset="100%" stop-color="#5fb0ff"/>
+    </linearGradient>
+
+    <!-- Subtle noise texture (tiny SVG turbulence) -->
+    <filter id="noise" x="0" y="0" width="100%" height="100%">
+      <feTurbulence baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" type="fractalNoise" result="noise"/>
+      <feColorMatrix type="saturate" values="0" />
+      <feBlend in="SourceGraphic" in2="noise" mode="overlay" />
+    </filter>
+
+    <!-- Glass sheen -->
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.22)"/>
+      <stop offset="35%" stop-color="rgba(255,255,255,0.06)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+    </linearGradient>
+
+    <!-- Soft blur for shapes -->
+    <filter id="softBlur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18" />
+    </filter>
+  </defs>
+
+  <!-- Base gradient -->
+  <rect width="100%" height="100%" fill="url(#g1)"/>
+
+  <!-- Subtle diagonal soft cloud shapes for depth -->
+  <g filter="url(#softBlur)" opacity="0.14">
+    <ellipse cx="110" cy="160" rx="140" ry="80" fill="#bfa6ff" />
+    <ellipse cx="290" cy="360" rx="200" ry="120" fill="#9fd8ff" />
+    <ellipse cx="200" cy="620" rx="220" ry="120" fill="#c9b8ff" />
+  </g>
+
+  <!-- Overlay vignette for center focus -->
+  <rect width="100%" height="100%" fill="url(#vg)" />
+
+  <!-- Sheen / top glass layer -->
+  <rect x="0" y="0" width="100%" height="100%" fill="url(#sheen)" opacity="0.25" />
+
+  <!-- Very subtle noise (using feTurbulence via filter on an overlay rect) -->
+  <rect width="100%" height="100%" fill="#ffffff" opacity="0.02" filter="url(#noise)"/>
+
+  <!-- Soft center radial highlight -->
+  <circle cx="50%" cy="38%" r="140" fill="#ffffff" opacity="0.03" />
+
+  <!-- Tiny focal glow -->
+  <circle cx="70%" cy="28%" r="28" fill="#ffffff" opacity="0.02" />
+
+  <!-- A faint glass grid (decorative) -->
+  <g opacity="0.02" stroke="#ffffff" stroke-width="1" stroke-linecap="round">
+    <path d="M0 0 L388 810" />
+    <path d="M388 0 L0 810" />
+  </g>
+</svg>

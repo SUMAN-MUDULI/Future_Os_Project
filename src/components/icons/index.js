@@ -1,0 +1,10 @@
+export { default as AppStoreIcon } from "./AppStoreIcon";
+export { default as CameraIcon } from "./CameraIcon";
+export { default as StudioIcon } from "./StudioIcon";
+export { default as BrowserIcon } from "./BrowserIcon";
+export { default as MusicIcon } from "./MusicIcon";
+export { default as ChatIcon } from "./ChatIcon";
+export { default as FolderIcon } from "./FolderIcon";
+export { default as PhotoIcon } from "./PhotoIcon";
+export { default as SettingsIcon } from "./SettingsIcon";
+export { default as SearchIcon } from "./SearchIcon";

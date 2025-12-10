@@ -1,0 +1,44 @@
+<svg width="460" height="920" viewBox="0 0 460 920" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+  <!-- Metallic Outer Frame -->
+  <rect 
+    x="4" y="4" 
+    width="452" height="912" 
+    rx="58" 
+    fill="url(#metalGradient)" 
+    stroke="rgba(255,255,255,0.45)" 
+    stroke-width="4"
+  />
+
+  <!-- Inner Border Glow -->
+  <rect 
+    x="20" y="20" 
+    width="420" height="880" 
+    rx="48" 
+    stroke="rgba(255,255,255,0.25)" 
+    stroke-width="3"
+  />
+
+  <!-- Screen Mask (this is the area your device-screen.png aligns inside) -->
+  <rect
+    x="36" y="55"
+    width="388" height="810"
+    rx="42"
+    fill="black"
+  />
+
+  <!-- Top Dynamic Sensors (Vision Pro style) -->
+  <circle cx="230" cy="32" r="6" fill="#1A1A1A" opacity="0.7"/>
+  <circle cx="260" cy="32" r="4" fill="#1A1A1A" opacity="0.5"/>
+  <circle cx="200" cy="32" r="4" fill="#1A1A1A" opacity="0.5"/>
+
+  <!-- Metallic Gradient -->
+  <defs>
+    <linearGradient id="metalGradient" x1="0" y1="0" x2="460" y2="920">
+      <stop offset="0%" stop-color="#F2F2F3"/>
+      <stop offset="45%" stop-color="#DCDDDE"/>
+      <stop offset="100%" stop-color="#C3C6CA"/>
+    </linearGradient>
+  </defs>
+
+</svg>

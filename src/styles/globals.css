@@ -1,0 +1,1503 @@
+/* ------------------------------
+   FUTURE OS — GLOBAL BASE STYLES
+--------------------------------*/
+
+/* Smooth app-wide transition */
+* {
+  transition: all 0.25s ease-out;
+}
+
+/* Apple-style scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbars on modern browsers */
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* Glassmorphism Utility Classes */
+
+/* Subtle shadow like Apple cards */
+.shadow-soft {
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* -----------------------------------
+   APPLE-STYLE KEYFRAME ANIMATIONS 
+----------------------------------- */
+
+/* Fade-in */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+/* Slide-up subtle (perfect for hero text) */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.slide-up {
+  animation: slideUp 0.9s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+
+/* Floating slow effect (Future OS style) */
+@keyframes floatSlow {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-12px); }
+  100% { transform: translateY(0px); }
+}
+.float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+/* ------------------------------------
+   WAVES ANIMATION (Hero Background)
+------------------------------------- */
+
+@keyframes waveMotion {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-1600px); }
+}
+.wave {
+  animation: waveMotion 18s linear infinite;
+}
+
+/* Layer 2 slow motion for depth */
+.wave-slow {
+  animation: waveMotion 30s linear infinite;
+  opacity: 0.55;
+}
+.page-fade {
+  animation: pageFade 0.9s ease-out forwards;
+}
+
+@keyframes pageFade {
+  from { opacity: 0; transform: translateY(15px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+/* LIGHT MODE TOKENS */
+:root {
+  --bg: linear-gradient(
+          180deg,
+          #f6f7f8 0%,
+          #f2f3f5 28%,
+          #edefef 65%,
+          #ebeced 100%
+        );
+  --bg-secondary: rgba(255, 255, 255, 0.55);
+  --text: #111;
+  --glass-bg: rgba(255, 255, 255, 0.22);
+  --glass-border: rgba(255, 255, 255, 0.4);
+  --accent: #a78bfa;
+}
+
+/* DARK MODE TOKENS */
+.dark {
+  --bg: #0c0c0e;
+  --text: #ffffff;
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --accent: #c084fc;
+}
+
+.dark .shadow-soft {
+  box-shadow: 0 0 35px rgba(170, 80, 255, 0.2);
+}
+
+.dark .neon {
+  text-shadow: 0 0 12px rgba(170, 80, 255, 0.7);
+}
+/* Light Mode Wave Colors */
+:root {
+  --wave1: rgba(124, 58, 237, 0.95);
+  --wave2: rgba(255, 255, 255, 0.06);
+  --wave3: rgba(255, 255, 255, 0.04);
+  --wave-shine: rgba(255, 255, 255, 0.03);
+}
+
+/* Dark Mode Wave Colors (VisionOS Night) */
+.dark {
+  --wave1: rgba(150, 80, 255, 0.35);   /* Deep neon purple */
+  --wave2: rgba(255, 255, 255, 0.04);  /* Soft highlight */
+  --wave3: rgba(255, 255, 255, 0.03);
+  --wave-shine: rgba(255, 255, 255, 0.015);
+}
+.dark .glow-wave {
+  filter: url(#darkGlow);
+}
+.dark body {
+  background: radial-gradient(
+      circle at center,
+      rgba(25, 0, 45, 0.8),
+      rgba(5, 0, 15, 1)
+    );
+}
+.stars {
+  width: 2000px;
+  height: 2000px;
+  background: transparent url("/stars.png") repeat;
+  animation: drift 100s linear infinite;
+  opacity: 0.4;
+}
+
+@keyframes drift {
+  from { transform: translateY(0); }
+  to { transform: translateY(-200px); }
+}
+/* THEME TEXT COLORS */
+.text-main { color: var(--text); }
+.text-soft { color: color-mix(in srgb, var(--text) 70%, transparent); }
+.text-faint { color: color-mix(in srgb, var(--text) 45%, transparent); }
+
+/* THEME BACKGROUND */
+.bg-main { background: var(--bg); }
+
+/* THEME ACCENT */
+.text-accent { color: var(--accent); }
+.bg-accent { background: var(--accent); }
+
+/* TRANSITIONS */
+.theme-transition { transition: 0.35s ease; }
+.parallax-hover {
+  perspective: 1200px;
+}
+
+.parallax-item {
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease;
+}
+.env-light {
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.05),
+    transparent 70%
+  );
+  transition: opacity 0.6s ease;
+}
+
+.dark .env-light {
+  background: radial-gradient(
+    circle at center,
+    rgba(150, 80, 255, 0.1),
+    transparent 70%
+  );
+}
+/* AppGrid / AppTile styles */
+.appgrid-container { perspective: 1200px; }
+
+.app-tile {
+  display: block;
+  border-radius: 14px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  will-change: transform, opacity;
+}
+
+/* inner tile - glass card */
+.tile-inner {
+  min-height: 112px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: transform .35s ease, box-shadow .35s ease;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+}
+
+/* icon styles */
+.tile-icon {
+  width: 56px;
+  height: 56px;
+  font-size: 24px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+}
+
+/* hover ring effect (neon-ish in dark) */
+.ring-effect {
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  box-shadow: 0 16px 60px rgba(124,58,237,0.06);
+  transition: box-shadow .35s ease, opacity .35s ease;
+}
+
+/* group hover brightens */
+.app-tile:hover .tile-inner {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 20px 80px rgba(0,0,0,0.18);
+}
+
+/* responsive grid tweaks */
+@media (max-width: 768px) {
+  .appgrid-container { padding-left: 12px; padding-right: 12px; }
+  .tile-inner { min-height: 96px; }
+}
+
+/* dark-mode neon */
+.dark .ring-effect { box-shadow: 0 24px 120px rgba(170,80,255,0.14); }
+.dark .tile-icon { color: var(--accent); }
+
+/* subtle parallax using container CSS vars (set on mouse move) */
+.appgrid-container { --gx: 0; --gy: 0; }
+.app-tile {
+  transform: translate3d(calc(var(--gx) * -6px), calc(var(--gy) * -6px), 0);
+}
+/* Device Showcase */
+.device-showcase-wrapper { width: 100%; display: flex; align-items: center; flex-direction: column; }
+
+.device-3d-container {
+  position: relative;
+  z-index: 20;
+  display: inline-block;
+  perspective: 1400px;
+  -webkit-perspective: 1400px;
+}
+
+/* ground shadow */
+.device-ground {
+  position: absolute;
+  bottom: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 72%;
+  height: 40px;
+  border-radius: 999px;
+  background: radial-gradient(closest-side, rgba(0,0,0,0.28), rgba(0,0,0,0.06));
+  filter: blur(18px);
+  z-index: 5;
+}
+
+/* 3D container */
+.device-3d {
+  position: relative;
+  width: 100%;
+  transform-origin: center;
+}
+
+/* screen layer (must be below frame) */
+.device-screen-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 28px;
+}
+
+/* screen image */
+.device-screen-img {
+  width: 92%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 20px;
+  display: block;
+  pointer-events: none;
+  transform: translateZ(40px);
+}
+
+/* frame image sits on top with transparent screen cutout */
+.device-frame-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  position: relative;
+  z-index: 20;
+  pointer-events: none;
+  transform: translateZ(80px);
+}
+
+/* subtle top shine */
+.device-shine {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0));
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  border-radius: 28px;
+}
+
+/* backlight glow */
+.device-backlight {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 120%;
+  height: 120%;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, rgba(124,58,237,0.12), transparent 35%);
+  filter: blur(56px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* reflection below */
+.device-reflection {
+  margin-top: 18px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  z-index: 8;
+  filter: blur(6px) saturate(0.6);
+  opacity: 0.22;
+}
+.device-reflection .reflection-img {
+  width: 80%;
+  transform: scaleY(-1) translateY(-8px);
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+/* responsive */
+@media (max-width: 768px) {
+  .device-3d-container { width: 68% !important; }
+  .device-screen-img { width: 94%; }
+  .device-reflection { opacity: 0.18; }
+}
+
+/* dark-mode adapt */
+.dark .device-backlight {
+  background: radial-gradient(circle at center, rgba(170,80,255,0.16), transparent 40%);
+}
+/* Spatial Audio Waves */
+.spatial-audio-wrapper {
+  position: relative;
+  overflow: visible;
+}
+
+.spatial-audio-wave {
+  border-radius: 9999px;
+  border: 2px solid rgba(124, 58, 237, 0.25);
+  backdrop-filter: blur(2px);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+/* Dark mode neon */
+.dark .spatial-audio-wave {
+  border-color: rgba(170, 80, 255, 0.5);
+  filter: drop-shadow(0 0 18px rgba(150, 80, 255, 0.25));
+}
+/* Floating Windows */
+.floating-window {
+  width: 320px;
+  border-radius: 22px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(22px);
+  transition: 0.35s ease;
+}
+
+.window-depth {
+  transform-style: preserve-3d;
+}
+
+.floating-stack {
+  height: 340px;
+  position: relative;
+}
+
+/* layered glow */
+.dark .floating-window {
+  box-shadow: 0 0 30px rgba(150, 80, 255, 0.25);
+}
+/* VisionOS Floating Dock */
+.dock-wrapper {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  pointer-events: none;
+}
+
+.dock {
+  display: flex;
+  gap: 22px;
+  padding: 12px 26px;
+  border-radius: 28px;
+  pointer-events: auto;
+  backdrop-filter: blur(22px);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+
+.dark .dock {
+  box-shadow: 0 0 35px rgba(150,80,255,0.25);
+}
+
+.dock-icon {
+  position: relative;
+  text-align: center;
+  cursor: pointer;
+  transform-origin: bottom center;
+}
+
+.dock-icon-inner {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+  transition: 0.2s ease;
+}
+
+.dark .dock-icon-inner {
+  background: rgba(255,255,255,0.04);
+}
+
+.dock-label {
+  position: absolute;
+  bottom: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  background: var(--glass-bg);
+  padding: 2px 6px;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+}
+
+.dock-icon:hover .dock-label {
+  opacity: 1;
+}
+
+/* Mobile collapse */
+@media (max-width: 760px) {
+  .dock {
+    padding: 10px 18px;
+    gap: 16px;
+  }
+  .dock-icon-inner {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+}
+/* Spotlight */
+.spotlight {
+  position: fixed;
+  top: 16%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 540px;
+  border-radius: 26px;
+  z-index: 90;
+  padding: 18px 20px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+}
+
+@media (max-width: 600px) {
+  .spotlight { width: 92%; top: 12%; }
+}
+
+/* Input */
+.spotlight-input {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 18px;
+  font-size: 1.1rem;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid var(--glass-border);
+  color: var(--text);
+  backdrop-filter: blur(10px);
+  outline: none;
+}
+
+.spotlight-input::placeholder {
+  color: var(--text);
+  opacity: 0.45;
+}
+
+/* Results */
+.spotlight-results {
+  margin-top: 14px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.spotlight-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border-radius: 14px;
+  margin-bottom: 6px;
+  background: rgba(255,255,255,0.05);
+  color: var(--text);
+  text-decoration: none;
+  opacity: 0;
+  animation: fadeUp 0.35s ease forwards;
+}
+
+.spotlight-item:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+.spotlight-icon {
+  font-size: 1.4rem;
+  opacity: 0.9;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* macOS bounce shadow */
+.dock-icon.bouncing .dock-icon-inner {
+  box-shadow: 0 12px 22px rgba(0,0,0,0.25);
+}
+
+.dark .dock-icon.bouncing .dock-icon-inner {
+  box-shadow: 0 12px 26px rgba(150,80,255,0.3);
+}
+/* App Launcher */
+.app-launcher {
+  position: fixed;
+  bottom: 110px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 520px;
+  max-width: 95%;
+  padding: 22px;
+  border-radius: 26px;
+  z-index: 80;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+}
+
+.dark .app-launcher {
+  box-shadow: 0 0 35px rgba(150,80,255,0.25);
+}
+
+.launcher-title {
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+  color: var(--text);
+}
+
+.launcher-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.launcher-app {
+  text-align: center;
+  animation: fadeUp 0.35s ease forwards;
+  opacity: 0;
+  text-decoration: none;
+}
+
+.launcher-icon {
+  width: 65px;
+  height: 65px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  margin: 0 auto 8px;
+  transition: 0.2s ease;
+}
+
+.dark .launcher-icon {
+  background: rgba(255,255,255,0.05);
+}
+
+.launcher-label {
+  color: var(--text);
+  font-size: 0.85rem;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .launcher-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .launcher-icon {
+    width: 52px;
+    height: 52px;
+    font-size: 1.5rem;
+  }
+}
+/* AI ORB */
+.ai-orb {
+  position: fixed;
+  bottom: 110px;
+  right: 40px;
+  z-index: 60;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.4), rgba(255,255,255,0.1));
+  backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 0 35px rgba(120,80,255,0.25);
+}
+
+.dark .ai-orb {
+  background: radial-gradient(circle at center, rgba(160,80,255,0.25), rgba(120,40,200,0.08));
+  box-shadow: 0 0 40px rgba(150,80,255,0.35);
+}
+
+.ai-orb-core {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    #ffffff,
+    #cdaaff,
+    #8855ff,
+    #5522ff
+  );
+  filter: blur(10px);
+}
+
+/* Chat window */
+.ai-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(4px);
+  z-index: 80;
+}
+
+.ai-chat {
+  position: fixed;
+  bottom: 190px;
+  right: 40px;
+  width: 320px;
+  padding: 20px;
+  border-radius: 22px;
+  z-index: 90;
+}
+
+.chat-title {
+  color: var(--text);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.chat-sub {
+  color: var(--text-soft);
+  font-size: 0.85rem;
+  margin-bottom: 14px;
+}
+
+.chat-input {
+  width: 100%;
+  height: 120px;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(6px);
+  color: var(--text);
+  padding: 12px;
+  resize: none;
+  outline: none;
+}
+
+.chat-input::placeholder {
+  color: var(--text-soft);
+}
+
+.chat-send {
+  margin-top: 10px;
+  width: 100%;
+  padding: 10px;
+  border-radius: 14px;
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+}
+
+.input-style {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  color: var(--text);
+  backdrop-filter: blur(10px);
+  outline: none;
+}
+
+.error-style {
+  margin-top: 4px;
+  color: #ff4d4d;
+  font-size: 0.8rem;
+}
+.setting-btn {
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.25);
+  color: var(--text);
+  font-weight: 500;
+  transition: 0.25s ease;
+}
+
+.setting-btn:hover {
+  background: rgba(255,255,255,0.20);
+}
+
+.setting-btn.active {
+  background: var(--accent);
+  color: white;
+}
+
+/* Toggle Switch */
+.toggle-switch {
+  width: 48px;
+  height: 26px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 3px;
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  transition: all 220ms cubic-bezier(.2,.9,.3,1);
+}
+
+.toggle-switch.active {
+  background: var(--accent);
+}
+
+.toggle-circle {
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.25s ease;
+}
+
+.toggle-switch.active .toggle-circle {
+  transform: translateX(24px);
+}
+.nav-link {
+  position: relative;
+  font-weight: 500;
+  color: var(--text);
+  transition: 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--accent);
+}
+
+.nav-active {
+  color: var(--accent);
+}
+
+.nav-active::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+.hero-btn-primary {
+  padding: 14px 26px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #7f5eff, #5d2cff);
+  color: white;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  transition: 0.25s ease;
+  box-shadow: 0 10px 25px rgba(120,60,255,0.35);
+}
+
+.hero-btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(120,60,255,0.45);
+}
+
+.hero-btn-secondary {
+  padding: 14px 24px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  backdrop-filter: blur(12px);
+  color: var(--text);
+  font-weight: 500;
+  transition: 0.25s ease;
+}
+
+.hero-btn-secondary:hover {
+  background: rgba(255,255,255,0.18);
+  transform: translateY(-3px);
+}
+
+/* DeviceShowcasePro styles */
+
+/* wrapper */
+.device-pro-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1600px;
+  -webkit-perspective: 1600px;
+}
+
+/* bloom layers */
+.device-bloom { position: absolute; inset: 0; display: grid; place-items:center; }
+.device-bloom .bloom-layer {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.device-bloom .bloom-1 { width: 520px; height: 520px; background: radial-gradient(circle at 40% 40%, rgba(124,58,237,0.18), transparent 30%); }
+.device-bloom .bloom-2 { width: 420px; height: 420px; background: radial-gradient(circle at 60% 50%, rgba(99,102,241,0.08), transparent 40%); transform: translateY(20px); }
+.device-bloom .bloom-3 { width: 320px; height: 320px; background: radial-gradient(circle at 50% 60%, rgba(165,103,255,0.06), transparent 45%); transform: translateY(36px); }
+
+/* ground shadow */
+.device-ground {
+  position: absolute;
+  bottom: -38px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 44px;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgba(0,0,0,0.28), rgba(0,0,0,0.06));
+  filter: blur(20px);
+  z-index: 1;
+}
+
+/* floating device */
+.device-float { display:flex; align-items:center; justify-content:center; }
+
+/* screen image */
+.device-screen-img {
+  border-radius: 24px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* frame image */
+.device-frame-img {
+  display:block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  transform-style: preserve-3d;
+}
+
+/* front shine overlay */
+.device-shine {
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0));
+  mix-blend-mode: overlay;
+  z-index: 40;
+  border-radius: 28px;
+  pointer-events: none;
+}
+
+/* backlight halo */
+.device-backlight {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%,-50%);
+  width: 140%;
+  height: 140%;
+  border-radius: 9999px;
+  background: radial-gradient(circle at center, rgba(124,58,237,0.14), transparent 35%);
+  filter: blur(56px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* reflection */
+.device-reflection-wrap {
+  position: absolute;
+  bottom: -160px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index: 0;
+  pointer-events: none;
+}
+.device-reflection-inner { position: relative; overflow: hidden; width: 90%; display:flex; align-items:center; justify-content:center; opacity:0.28; filter: blur(6px) saturate(0.6); }
+.device-reflection-img { transform: scaleY(-1) translateY(-8px); border-radius: 20px; }
+.reflection-mask {
+  position:absolute; inset:0;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.22), rgba(255,255,255,0.02) 30%, rgba(255,255,255,0) 65%);
+  pointer-events:none;
+}
+
+/* responsive tweaks */
+@media (max-width: 820px) {
+  .device-ground { bottom: -28px; height: 34px; }
+  .device-reflection-wrap { bottom: -120px; opacity: 0.18; }
+  .device-bloom .bloom-1 { width: 420px; height: 420px; filter: blur(70px); }
+}
+
+/* reduced-motion fallback */
+@media (prefers-reduced-motion: reduce) {
+  .device-float { animation: none !important; transition: none !important; }
+  .tilt-smooth { transition: none !important; transform: none !important; }
+}
+
+/* VisionOS Floating Windows Utilities */
+
+/* 3D perspective container */
+.perspective {
+  perspective: 1400px;
+  -webkit-perspective: 1400px;
+}
+
+/* Glass Shine Layer */
+.glass-shine {
+  background: linear-gradient(
+    120deg,
+    rgba(255,255,255,0.18),
+    rgba(255,255,255,0.06) 40%,
+    rgba(255,255,255,0)
+  );
+  opacity: 0.35;
+  mix-blend-mode: overlay;
+}
+
+/* Floating card hover smoothness */
+.floating-card {
+  transition: transform 0.5s cubic-bezier(.19,1,.22,1),
+              box-shadow 0.4s ease;
+}
+
+/* Mobile Support */
+@media (max-width: 540px) {
+  .floating-card {
+    padding: 20px;
+  }
+}
+/* subtle page-level parallax helper for SectionWrapper children */
+.section-parallax {
+  transform-style: preserve-3d;
+  perspective: 1200px;
+}
+/* tiny studio tweaks */
+.studio-canvas {
+  min-height: 12rem;
+  border-radius: 12px;
+  overflow: hidden;
+}
+/* glow and card style */
+.shadow-glow {
+  box-shadow: 0 10px 30px rgba(120,60,255,0.24);
+}
+.feature-card:hover { transform: translateY(-6px); transition: transform .25s; }
+/* Reused glass class if not present */
+.glass {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+}
+
+/* general section spacing */
+section { scroll-margin-top: 96px; }
+
+/* small utility for shadow glow */
+.shadow-glow { box-shadow: 0 12px 40px rgba(120,60,255,0.12); }
+
+/* card transitions */
+.feature-card, .floating-card, .glass { transition: transform .28s cubic-bezier(.22,1,.36,1), box-shadow .28s; }
+.perspective {
+  perspective: 1400px;
+}
+
+.glass-shine {
+  background: linear-gradient(
+    120deg,
+    rgba(255,255,255,0.20),
+    rgba(255,255,255,0.05) 40%,
+    rgba(255,255,255,0)
+  );
+  opacity: 0.35;
+  mix-blend-mode: overlay;
+}
+
+.floating-card {
+  transition: transform 0.55s cubic-bezier(.19,1,.22,1),
+              box-shadow 0.4s ease;
+}
+.glass {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(14px);
+}
+
+.shadow-glow {
+  box-shadow: 0 12px 40px rgba(120,60,255,0.25);
+}
+.glass {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  backdrop-filter: blur(18px);
+}
+
+.shadow-glow {
+  box-shadow: 0 16px 40px rgba(120,60,255,0.25);
+}
+/* -----------------------------
+   GLOBAL RESPONSIVE POLISH
+   Paste into globals.css (end)
+   ----------------------------- */
+
+/* sensible container */
+.container-max {
+  max-width: 1150px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Typography scale adjustments */
+:root {
+  --text-sm: 0.95rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+}
+
+/* Make body font respond */
+body {
+  font-size: var(--text-base);
+}
+
+/* Touch targets (minimum) */
+.action-tap {
+  min-width: 44px;
+  min-height: 44px;
+  padding: .5rem .75rem;
+  border-radius: 10px;
+}
+
+/* Reduce heavy shadows on small screens */
+@media (max-width: 640px) {
+  .shadow-xl { box-shadow: 0 6px 18px rgba(0,0,0,0.12) !important; }
+  .shadow-2xl { box-shadow: 0 8px 24px rgba(0,0,0,0.12) !important; }
+  .glass { backdrop-filter: blur(8px) !important; }
+}
+
+/* Fix media elements to be responsive */
+.responsive-media {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  display: block;
+}
+
+/* Make images high-DPI friendly but constrained */
+img, .device-frame-img, .device-screen-img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* Section padding adjustments for small screens */
+@media (max-width: 640px) {
+  section { padding-top: 56px !important; padding-bottom: 56px !important; }
+}
+
+/* Small screens: stack grid columns to single column gracefully */
+
+/* Reduced motion preference: minimal animations */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+/* Header fixes */
+.header-safe {
+  padding-top: env(safe-area-inset-top, 12px);
+  padding-bottom: 8px;
+}
+
+/* mobile menu full-height safe area */
+.mobile-drawer {
+  padding-top: env(safe-area-inset-top, 12px);
+  height: 100vh;
+  overflow-y: auto;
+}
+@media (max-width: 640px) {
+  .hero-btn-primary, .hero-btn-secondary { padding: 12px 18px; font-size: 0.95rem; }
+}
+@media (max-width: 640px) {
+  .device-pro-wrapper { transform: none !important; }
+  .device-screen-img { border-radius: 18px; }
+  .device-reflection-wrap { display: none; } /* hide heavy reflection on small screens */
+  .device-bloom .bloom-1 { display: none; } /* reduce background noise */
+}
+/* prevent accidental horizontal scroll */
+html, body, #__next { overflow-x: hidden; }
+@media (max-width:640px) {
+  label, .input-style { font-size: 0.95rem; }
+}
+/* =========================================================
+   FUTUREOS RESPONSIVE POLISH PACK — GLOBAL CSS (STEP 4)
+   ========================================================= */
+
+/* main container */
+.container-max {
+  max-width: 1150px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* base responsive type scale */
+:root {
+  --text-sm: 0.95rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+}
+
+body {
+  font-size: var(--text-base);
+}
+
+/* touch targets */
+.action-tap {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+}
+
+/* section padding for small screens */
+@media (max-width: 640px) {
+  section {
+    padding-top: 56px !important;
+    padding-bottom: 56px !important;
+  }
+}
+
+/* responsive media fix */
+.responsive-media,
+img,
+.device-screen-img,
+.device-frame-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* image overflow protection */
+html,
+body,
+#__next {
+  overflow-x: hidden;
+}
+
+/* small screens: reduce heavy shadows */
+@media (max-width: 640px) {
+  .shadow-xl {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12) !important;
+  }
+  .shadow-2xl {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+  }
+  .glass {
+    backdrop-filter: blur(8px) !important;
+  }
+}
+
+/* stack grids on smaller screens */
+@media (max-width: 768px) {
+  .md\:grid-cols-3 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  .md\:grid-cols-2 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+}
+
+/* iOS header safe area */
+.header-safe {
+  padding-top: env(safe-area-inset-top, 12px);
+  padding-bottom: 8px;
+}
+
+.mobile-drawer {
+  padding-top: env(safe-area-inset-top, 12px);
+  height: 100vh;
+  overflow-y: auto;
+}
+
+/* mobile input improvements */
+@media (max-width: 640px) {
+  label,
+  .input-style {
+    font-size: 0.95rem;
+  }
+}
+
+/* reduced motion fallback */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (max-width: 640px) {
+  .device-pro-wrapper {
+    transform: none !important;
+  }
+  .device-reflection-wrap {
+    display: none !important;
+  }
+  .device-bloom .bloom-1 {
+    display: none !important;
+  }
+}
+@media (max-width: 640px) {
+  .floating-dock {
+    gap: 1rem !important;
+    padding: 0.75rem 1rem !important;
+  }
+}
+/* Dock Container */
+.dock-container {
+  display: flex;
+  gap: 22px;
+  padding: 14px 22px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+/* Dock Item */
+.dock-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+  user-select: none;
+  position: relative;
+}
+
+/* Icon Button */
+.dock-icon-inner {
+  width: 58px;
+  height: 58px;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+/* Label */
+.dock-label {
+  position: absolute;
+  bottom: 70px;
+  padding: 6px 12px;
+  font-size: 13px;
+  color: white;
+  background: rgba(20,20,20,0.65);
+  backdrop-filter: blur(6px);
+  border-radius: 10px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.theme-transition {
+  transition: all 0.3s ease;
+}
+
+.nav-active {
+  color: white !important;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  nav {
+    padding: 12px 18px !important;
+  }
+}
+/* Custom Scroll for Spotlight */
+.spotlight-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.spotlight-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.25);
+  border-radius: 50px;
+}
+.spotlight-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+/* AI CHAT BUBBLES & ORB POLISH */
+.ai-chat-body { background: transparent; }
+.chat-list { scrollbar-width: thin; }
+.typing-dots .dot { display:inline-block; animation: typingDot 1s infinite ease-in-out; }
+@keyframes typingDot {
+  0% { transform: translateY(0); opacity: 0.6; }
+  50% { transform: translateY(-6px); opacity: 1; }
+  100% { transform: translateY(0); opacity: 0.6; }
+}
+
+/* assistant bubble */
+.bg-white\/6 { background: rgba(255,255,255,0.06); }
+.text-main { color: rgba(255,255,255,0.95); }
+
+/* ensure chat container fits glass card */
+.ai-chat.glass { max-width: 420px; width: 100%; border-radius: 16px; }
+.glass {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Extra smoothness */
+html,
+body {
+  scroll-behavior: smooth;
+}
+
+/* Glass preset (optional) */
+.glass {
+  @apply backdrop-blur-xl bg-white/10 dark:bg-black/20 border border-white/20;
+}
+
+/* Toggle switch (used in settings) */
+.toggle-switch {
+  @apply w-12 h-6 rounded-full bg-white/20 relative transition-all;
+}
+
+.toggle-switch.active {
+  @apply bg-purple-500;
+}
+
+.toggle-switch .toggle-circle {
+  @apply absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white transition-all;
+}
+
+.toggle-switch.active .toggle-circle {
+  @apply left-6;
+}
+.toggle-switch .toggle-circle {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: white;
+  transform: translateX(0);
+  transition: transform 220ms cubic-bezier(.2,.9,.3,1);
+  box-shadow: 0 6px 18px rgba(2,6,23,0.45);
+}
+.toggle-switch.active {
+  background: linear-gradient(90deg, rgba(124,58,237,0.95), rgba(79,70,229,0.95));
+  border-color: rgba(255,255,255,0.08);
+}
+.toggle-switch.active .toggle-circle {
+  transform: translateX(22px);
+}
+
+/* glass-input */
+.glass-input {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 10px;
+  border-radius: 12px;
+}
+
+/* small utility */
+.text-main { color: rgba(255,255,255,0.92); }
+
+.setting-btn {
+  @apply px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-main transition;
+}
+.setting-btn.active {
+  @apply bg-purple-600 text-white shadow-lg;
+}
+
+.btn-main {
+          background: rgba(255, 255, 255, 0.1);
+          padding: 8px 12px;
+          border-radius: 10px;
+          color: white;
+          display: flex;
+          align-items: center;
+          gap: 6px;
+        }
+        .btn-red {
+          background: #ff3b30;
+          padding: 8px 12px;
+          border-radius: 10px;
+          color: white;
+          display: flex;
+          align-items: center;
+          gap: 6px;
+        }
+        .btn-green {
+          background: #34c759;
+        }
+        .btn-yellow {
+          background: #ffcc00;
+          color: black;
+        }
