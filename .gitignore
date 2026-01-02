@@ -1,9 +1,14 @@
 
 /node_modules
 
-
+node_modules
+dist
+dist_electron
+*.exe
+*.msi
 
 /.next/
 
 
 .env*
+.env.local
